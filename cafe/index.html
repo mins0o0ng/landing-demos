@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f6efe6; --ink:#2b1d14; --sub:#6b5546; --accent:#b4562a; --card:#fffaf4; --line:#e4d6c5; }
+  :root { --bg:#e6eae1; --ink:#2b1d14; --sub:#6b5546; --accent:#b4562a; --card:#f6f7f2; --line:#cfd5c6; }
   * { box-sizing:border-box; margin:0; }
   body { font-family:"Noto Sans KR",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
   h1,h2,h3 { font-family:"Noto Serif KR",serif; line-height:1.3; }
@@ -25,7 +25,6 @@
   .cup { aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 50% 50%, #3a2417 0 38%, #6b3f24 39% 41%, var(--card) 42% 62%, var(--line) 63% 64%, transparent 65%); position:relative; }
   .cup::after { content:"매주 화요일 로스팅"; position:absolute; bottom:6%; right:0; background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:12px; font-size:14px; font-weight:500; }
   section { padding:72px 0; }
-  .eyebrow { color:var(--accent); font-weight:700; font-size:14px; letter-spacing:.08em; margin-bottom:8px; }
   h2 { font-size:clamp(26px,3.5vw,36px); margin-bottom:32px; }
   .menu { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
   .item { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; }
@@ -63,7 +62,6 @@
   <main>
     <div class="hero">
       <div>
-        <p class="eyebrow">SMALL BATCH ROASTERY</p>
         <h1>동네에서 볶아<br>사흘 안에 내리는 커피</h1>
         <p>매주 화요일, 그 주에 쓸 만큼만 볶습니다. 가장 맛있는 날짜에 맞춰 집과 사무실로 보내 드려요.</p>
         <a class="btn" href="#contact">원두 정기배송 알아보기</a>
@@ -72,7 +70,6 @@
     </div>
 
     <section aria-labelledby="menu-h">
-      <p class="eyebrow">THIS WEEK</p>
       <h2 id="menu-h">이번 주 원두</h2>
       <div class="menu">
         <article class="item"><h3>에티오피아 구지</h3><p>자스민, 복숭아, 꿀 같은 단맛. 핸드드립 추천.</p><p class="price">200g · 16,000원</p></article>
@@ -84,7 +81,6 @@
     <section id="contact" aria-labelledby="sub-h">
       <div class="sub">
         <div>
-          <p class="eyebrow">SUBSCRIPTION</p>
           <h2 id="sub-h">정기배송 · 사무실 납품 상담</h2>
           <p>문의를 남기시면 영업일 하루 안에 연락드립니다.</p>
           <ul>
