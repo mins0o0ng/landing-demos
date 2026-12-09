@@ -3,89 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>빛담 스튜디오 · 프로필 & 브랜드 사진</title>
-<meta name="description" content="자연광 1인 사진 스튜디오. 프로필·브랜드·제품 촬영 예약 문의.">
+<title>빛담 스튜디오 · 자연광 프로필·브랜드 사진</title>
+<meta name="description" content="남향 창 하나로 찍는 자연광 1인 사진 스튜디오. 프로필·브랜드·제품 촬영 예약 문의.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f4f3f0; --ink:#111; --sub:#6d6a64; --line:#cfcbc3; }
+  :root { --wall:#f2f1ee; --ink:#121212; --muted:#5f5c57; --rule:#cfcbc4; --light:#f6d9a8; }
   * { box-sizing:border-box; margin:0; }
-  body { font-family:Pretendard,system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+  html { scrollbar-color:var(--rule) var(--wall); }
+  body { font-family:Pretendard,system-ui,sans-serif; background:var(--wall); color:var(--ink); line-height:1.75; word-break:keep-all; caret-color:var(--ink); }
+  ::selection { background:var(--light); color:var(--ink); }
+  h1, h2, h3 { font-family:"Gowun Batang",serif; font-weight:400; letter-spacing:-.02em; text-wrap:balance; }
+  a { color:inherit; text-underline-offset:4px; }
+  :focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
   .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
-  header { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--ink); }
-  .logo { font-weight:700; letter-spacing:.2em; font-size:14px; }
-  nav a { font-size:14px; margin-left:20px; text-decoration:none; color:var(--ink); }
+
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; border-bottom:1px solid var(--ink); position:relative; z-index:1; }
+  .logo { font-family:"Gowun Batang",serif; font-weight:700; font-size:20px; }
+  nav { display:flex; gap:24px; font-size:15px; }
+  nav a { text-decoration:none; padding:10px 0; }
   nav a:hover { text-decoration:underline; }
-  .hero { padding:72px 0 56px; }
-  .hero h1 { font-size:clamp(44px,9vw,120px); font-weight:300; letter-spacing:-.05em; line-height:1; }
-  .hero h1 b { font-weight:700; }
-  .hero-row { display:flex; justify-content:space-between; align-items:flex-end; gap:32px; margin-top:36px; flex-wrap:wrap; }
-  .hero p { max-width:26em; color:var(--sub); font-size:17px; }
-  .btn { display:inline-block; background:var(--ink); color:var(--bg); padding:16px 28px; text-decoration:none; font-weight:600; border:0; font-size:15px; cursor:pointer; font-family:inherit; }
-  .btn:hover { background:#333; }
-  .btn:focus-visible, input:focus-visible, textarea:focus-visible, nav a:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
-  .gallery { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:260px 260px; gap:12px; }
-  .ph { background:linear-gradient(160deg,#d9d5cd,#a7a196); position:relative; }
-  .ph:nth-child(1) { grid-row:span 2; background:linear-gradient(200deg,#e6e2da 0%,#b9b2a6 55%,#7d766b 100%); }
-  .ph:nth-child(3) { background:linear-gradient(120deg,#8c857a,#c9c3b8); }
-  .ph:nth-child(4) { background:linear-gradient(30deg,#bdb6aa,#ece8e0); }
-  .ph span { position:absolute; left:14px; bottom:12px; font-size:12px; letter-spacing:.12em; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.35); }
-  section { padding:88px 0; border-bottom:1px solid var(--line); }
-  h2 { font-size:clamp(28px,4vw,44px); font-weight:300; letter-spacing:-.03em; margin-bottom:36px; }
+
+  .hero { position:relative; padding:88px 0 72px; }
+  .beam { position:absolute; inset:-80px -24px 0 30%; pointer-events:none;
+    background:linear-gradient(115deg,transparent 0 18%,rgba(246,217,168,.75) 18% 30%,transparent 30% 36%,rgba(246,217,168,.6) 36% 52%,transparent 52%);
+    filter:blur(18px); }
+  @media (prefers-reduced-motion:no-preference) {
+    .beam { animation:sun 1.6s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes sun { from { opacity:0; transform:translateX(-40px); } }
+  }
+  .hero h1 { position:relative; font-size:clamp(44px,8vw,104px); line-height:1.12; }
+  .hero-row { position:relative; display:flex; justify-content:space-between; align-items:flex-end; gap:32px; margin-top:44px; flex-wrap:wrap; }
+  .hero p { max-width:26em; color:var(--muted); font-size:17px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 30px; background:var(--ink); color:var(--wall); font-weight:600; font-size:15px; text-decoration:none; border:0; cursor:pointer; font-family:inherit; transition:background-color .15s ease-out; }
+  .btn:hover { background:#3a3a3a; }
+  .btn:disabled { opacity:.6; cursor:wait; }
+
+  .frames { display:grid; grid-template-columns:5fr 3fr 4fr; gap:14px; align-items:end; }
+  .frame { position:relative; background:#d8d4cc; overflow:hidden; }
+  .frame::after { content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 30%,rgba(246,217,168,.85) 30% 46%,transparent 46% 52%,rgba(246,217,168,.6) 52% 64%,transparent 64%); filter:blur(10px); }
+  .frame:nth-child(1) { aspect-ratio:4/5; background:#cfc9be; }
+  .frame:nth-child(2) { aspect-ratio:3/4; background:#bfb8ab; }
+  .frame:nth-child(3) { aspect-ratio:1/1; background:#ddd8cf; }
+  .frame figcaption { position:absolute; left:14px; bottom:12px; z-index:1; font-size:13px; color:var(--ink); background:rgba(242,241,238,.85); padding:2px 8px; }
+
+  section { padding:96px 0; border-bottom:1px solid var(--rule); }
+  h2 { font-size:clamp(30px,4vw,48px); margin-bottom:40px; }
   .plans { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--ink); }
-  .plan { padding:28px 24px 28px 0; border-right:1px solid var(--line); }
-  .plan + .plan { padding-left:24px; }
+  .plan { padding:28px 28px 32px 0; border-right:1px solid var(--rule); }
+  .plan + .plan { padding-left:28px; }
   .plan:last-child { border-right:0; }
-  .plan h3 { font-size:15px; letter-spacing:.1em; font-weight:600; }
-  .plan .price { font-size:36px; font-weight:300; margin:10px 0; }
-  .plan p { color:var(--sub); font-size:15px; }
-  .contact { display:grid; grid-template-columns:1fr 1fr; gap:56px; }
-  .contact p { color:var(--sub); }
-  form { display:grid; gap:14px; }
-  label { font-size:13px; letter-spacing:.06em; }
-  input, textarea { width:100%; padding:12px 0; border:0; border-bottom:1px solid var(--ink); background:transparent; font:inherit; }
-  .consent { display:flex; gap:8px; align-items:flex-start; font-size:13px; color:var(--sub); letter-spacing:0; }
-  .consent input { width:auto; margin-top:5px; }
+  .plan h3 { font-size:26px; }
+  .plan .price { font-size:20px; margin:8px 0 14px; }
+  .plan p { color:var(--muted); font-size:15px; }
+
+  .contact { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+  .contact > div p { color:var(--muted); max-width:26em; }
+  form { display:grid; gap:18px; }
+  label { font-size:14px; color:var(--muted); }
+  input, textarea { width:100%; padding:10px 0 12px; border:0; border-bottom:1px solid var(--ink); background:transparent; font:inherit; font-size:17px; color:var(--ink); border-radius:0; }
+  input:focus-visible, textarea:focus-visible { outline:none; border-bottom-width:2px; }
+  .consent { display:flex; gap:10px; align-items:flex-start; font-size:13px; }
+  .consent input { width:20px; height:20px; margin-top:2px; accent-color:var(--ink); flex:none; }
   [data-msg] { font-size:14px; min-height:1.5em; }
-  footer { padding:36px 0; color:var(--sub); font-size:13px; }
+
+  footer { padding:36px 0 48px; color:var(--muted); font-size:13px; }
+
   @media (max-width:760px) {
     nav { display:none; }
-    .gallery { grid-template-columns:1fr 1fr; grid-template-rows:220px 160px 160px; }
-    .ph:nth-child(1) { grid-column:span 2; grid-row:auto; }
+    .hero { padding:56px 0 48px; }
+    .beam { left:0; }
+    .frames { grid-template-columns:1fr 1fr; }
+    .frame:nth-child(1) { grid-column:span 2; aspect-ratio:4/3; }
     .plans, .contact { grid-template-columns:1fr; }
-    .plan, .plan + .plan { padding:24px 0; border-right:0; border-bottom:1px solid var(--line); }
+    .plan, .plan + .plan { padding:24px 0; border-right:0; border-bottom:1px solid var(--rule); }
+    .contact { gap:32px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="logo">BITDAM STUDIO</span>
-    <nav aria-label="주요 메뉴"><a href="#plans">촬영 상품</a><a href="#contact">예약 문의</a></nav>
+    <span class="logo">빛담 스튜디오</span>
+    <nav aria-label="주요 메뉴"><a href="#plans">촬영 상품</a><a href="#contact">예약 문의</a><a href="../">포트폴리오</a></nav>
   </header>
 
   <main>
     <div class="hero">
-      <h1>빛이 드는 시간에<br><b>당신을 담습니다</b></h1>
+      <div class="beam" aria-hidden="true"></div>
+      <h1>빛이 드는 시간에<br>당신을 담습니다</h1>
       <div class="hero-row">
-        <p>남향 창 하나로 찍는 자연광 1인 스튜디오. 프로필, 브랜드, 제품 사진을 한 사람이 처음부터 보정까지 맡습니다.</p>
+        <p>남향 창 하나로 찍는 자연광 1인 스튜디오. 프로필, 브랜드, 제품 사진을 한 사람이 촬영부터 보정까지 맡습니다.</p>
         <a class="btn" href="#contact">촬영 예약 문의</a>
       </div>
     </div>
 
-    <div class="gallery" role="img" aria-label="촬영 예시 자리 표시">
-      <div class="ph"><span>PROFILE</span></div>
-      <div class="ph"><span>BRAND</span></div>
-      <div class="ph"><span>PRODUCT</span></div>
-      <div class="ph"><span>SPACE</span></div>
-      <div class="ph"><span>DETAIL</span></div>
+    <div class="frames">
+      <figure class="frame"><figcaption>프로필</figcaption></figure>
+      <figure class="frame"><figcaption>브랜드</figcaption></figure>
+      <figure class="frame"><figcaption>제품</figcaption></figure>
     </div>
 
     <section id="plans" aria-labelledby="plans-h">
       <h2 id="plans-h">촬영 상품</h2>
       <div class="plans">
-        <div class="plan"><h3>PROFILE</h3><p class="price">12만 원</p><p>40분 · 의상 2벌 · 보정본 3장. 이력서, SNS, 강연 프로필.</p></div>
-        <div class="plan"><h3>BRAND</h3><p class="price">35만 원</p><p>2시간 · 인물+공간+작업 장면 · 보정본 15장. 1인 브랜드, 소상공인.</p></div>
-        <div class="plan"><h3>PRODUCT</h3><p class="price">컷당 1.5만 원</p><p>10컷부터. 흰 배경 · 연출 컷 선택. 스마트스토어 상세페이지용.</p></div>
+        <div class="plan"><h3>프로필</h3><p class="price">12만 원</p><p>40분 · 의상 2벌 · 보정본 3장. 이력서, SNS, 강연 프로필.</p></div>
+        <div class="plan"><h3>브랜드</h3><p class="price">35만 원</p><p>2시간 · 인물과 공간, 작업 장면 · 보정본 15장. 1인 브랜드와 작은 가게.</p></div>
+        <div class="plan"><h3>제품</h3><p class="price">컷당 1만 5천 원</p><p>10컷부터. 흰 배경과 연출 컷 중 선택. 스마트스토어 상세페이지용.</p></div>
       </div>
     </section>
 
@@ -93,16 +118,16 @@
       <div class="contact">
         <div>
           <h2 id="contact-h">예약 문의</h2>
-          <p>원하는 날짜와 용도를 남겨 주세요. 날씨와 해 드는 시간을 확인해 가능한 시간을 보내 드립니다.</p>
+          <p>원하는 날짜와 용도를 남겨 주세요. 그날 해가 드는 시간을 확인해서 가능한 시간대를 보내 드립니다.</p>
         </div>
         <form data-lead>
           <label for="name">이름</label>
           <input id="name" name="name" required autocomplete="name">
           <label for="phone">연락처</label>
           <input id="phone" name="phone" type="tel" required autocomplete="tel">
-          <label for="message">희망 날짜 · 용도</label>
+          <label for="message">희망 날짜와 용도</label>
           <textarea id="message" name="message" rows="3" placeholder="예: 1월 둘째 주, 브랜드 촬영"></textarea>
-          <label class="consent"><input type="checkbox" required> 상담을 위한 이름·연락처 수집에 동의합니다. 상담 종료 후 1년간 보관 후 파기합니다.</label>
+          <label class="consent"><input type="checkbox" required> 상담을 위한 이름·연락처 수집에 동의합니다. 상담이 끝나고 1년 뒤 파기합니다.</label>
           <button class="btn" type="submit">문의 보내기</button>
           <p data-msg role="status" aria-live="polite"></p>
         </form>
@@ -110,7 +135,7 @@
     </section>
   </main>
 
-  <footer>포트폴리오용 데모 사이트입니다. 가상의 스튜디오이며 실제 업체와 관계없습니다.</footer>
+  <footer>포트폴리오용 데모 사이트입니다. 빛담 스튜디오는 가상의 업체이며 실제 업체와 관계없습니다. 사진 자리는 실제 납품 시 고객 사진으로 바뀝니다.</footer>
 </div>
 <script src="../form.js"></script>
 </body>

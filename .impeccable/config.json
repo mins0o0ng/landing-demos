@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "academy/index.html"
+        ],
+        "createdAt": "2026-12-09T11:44:00.192Z",
+        "reason": "DESIGN.md world: graph-paper notebook for math academy (pipeline decision)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "academy/index.html"
+        ],
+        "createdAt": "2026-12-09T11:44:00.355Z",
+        "reason": "false positive: table cells carry 16-20px padding inside table-wrap"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "cafe/index.html"
+        ],
+        "createdAt": "2026-12-09T11:44:00.494Z",
+        "reason": "coffee-bag crimp seal on label card, DESIGN.md signature"
+      }
+    ]
+  }
+}
