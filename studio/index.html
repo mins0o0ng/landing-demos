@@ -7,20 +7,20 @@
 <meta name="description" content="남향 창 하나로 찍는 자연광 1인 사진 스튜디오. 프로필·브랜드·제품 촬영 예약 문의.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root { --wall:#f2f1ee; --ink:#121212; --muted:#5f5c57; --rule:#cfcbc4; --light:#f6d9a8; }
   * { box-sizing:border-box; margin:0; }
   html { scrollbar-color:var(--rule) var(--wall); }
   body { font-family:Pretendard,system-ui,sans-serif; background:var(--wall); color:var(--ink); line-height:1.75; word-break:keep-all; caret-color:var(--ink); }
   ::selection { background:var(--light); color:var(--ink); }
-  h1, h2, h3 { font-family:"Gowun Batang",serif; font-weight:400; letter-spacing:-.02em; text-wrap:balance; }
+  h1, h2, h3 { font-family:"Noto Serif KR",serif; font-weight:500; letter-spacing:-.015em; text-wrap:balance; }
   a { color:inherit; text-underline-offset:4px; }
   :focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
   .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
 
   header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; border-bottom:1px solid var(--ink); position:relative; z-index:1; }
-  .logo { font-family:"Gowun Batang",serif; font-weight:700; font-size:20px; }
+  .logo { font-family:"Noto Serif KR",serif; font-weight:600; font-size:20px; }
   nav { display:flex; gap:24px; font-size:15px; }
   nav a { text-decoration:none; padding:10px 0; }
   nav a:hover { text-decoration:underline; }
@@ -42,10 +42,12 @@
 
   .frames { display:grid; grid-template-columns:5fr 3fr 4fr; gap:14px; align-items:end; }
   .frame { position:relative; background:#d8d4cc; overflow:hidden; }
-  .frame::after { content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 30%,rgba(246,217,168,.85) 30% 46%,transparent 46% 52%,rgba(246,217,168,.6) 52% 64%,transparent 64%); filter:blur(10px); }
-  .frame:nth-child(1) { aspect-ratio:4/5; background:#cfc9be; }
-  .frame:nth-child(2) { aspect-ratio:3/4; background:#bfb8ab; }
-  .frame:nth-child(3) { aspect-ratio:1/1; background:#ddd8cf; }
+  .frame img { display:block; width:100%; height:100%; object-fit:cover; }
+  .frame:nth-child(1) { aspect-ratio:4/5; }
+  .frame:nth-child(1) img { object-position:38% 50%; }
+  .frame:nth-child(2) { aspect-ratio:3/4; }
+  .frame:nth-child(2) img { object-position:62% 50%; }
+  .frame:nth-child(3) { aspect-ratio:1/1; }
   .frame figcaption { position:absolute; left:14px; bottom:12px; z-index:1; font-size:13px; color:var(--ink); background:rgba(242,241,238,.85); padding:2px 8px; }
 
   section { padding:96px 0; border-bottom:1px solid var(--rule); }
@@ -100,9 +102,9 @@
     </div>
 
     <div class="frames">
-      <figure class="frame"><figcaption>프로필</figcaption></figure>
-      <figure class="frame"><figcaption>브랜드</figcaption></figure>
-      <figure class="frame"><figcaption>제품</figcaption></figure>
+      <figure class="frame"><img src="img/profile.webp" width="1200" height="676" alt="창가 빛을 받으며 고개를 숙인 여성의 옆모습" fetchpriority="high"><figcaption>프로필</figcaption></figure>
+      <figure class="frame"><img src="img/brand.webp" width="1000" height="562" alt="작업대에서 흙을 다듬는 도예가의 손과 초벌 항아리" loading="lazy"><figcaption>브랜드</figcaption></figure>
+      <figure class="frame"><img src="img/product.webp" width="1000" height="666" alt="창턱에 놓인 회색 도자기 화병과 벚꽃 가지" loading="lazy"><figcaption>제품</figcaption></figure>
     </div>
 
     <section id="plans" aria-labelledby="plans-h">
@@ -135,7 +137,7 @@
     </section>
   </main>
 
-  <footer>포트폴리오용 데모 사이트입니다. 빛담 스튜디오는 가상의 업체이며 실제 업체와 관계없습니다. 사진 자리는 실제 납품 시 고객 사진으로 바뀝니다.</footer>
+  <footer>포트폴리오용 데모 사이트입니다. 빛담 스튜디오는 가상의 업체이며 실제 업체와 관계없습니다. 사진: <a href="https://unsplash.com/photos/6KMAbT1w7MQ">Christian Gafenesch</a>, <a href="https://unsplash.com/photos/O4NtkBvcWeQ">Vitaly Gariev</a>, <a href="https://unsplash.com/photos/gJ0oj_9MjXI">Maarten Deckers</a> (Unsplash). 실제 납품 시 고객 사진으로 바뀝니다.</footer>
 </div>
 <script src="../form.js"></script>
 </body>

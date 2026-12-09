@@ -7,6 +7,7 @@
 <meta name="description" content="한 반 6명, 매 수업 끝 10분 개별 확인. 중1–중3 내신 수학 소수정예. 무료 레벨테스트 신청.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root { --paper:#ffffff; --grid:#e6ecf5; --ink:#14213d; --muted:#4b5568; --red:#d62828; --soft:#f3f6fb; --line:#d6deea; }
@@ -30,7 +31,8 @@
   .btn:disabled { opacity:.6; cursor:wait; }
 
   .hero { padding:56px 0 72px; }
-  h1 { font-size:clamp(36px,6vw,72px); font-weight:800; letter-spacing:-.04em; line-height:1.18; text-wrap:balance; }
+  h1, h2, h3, .logo { font-family:SUIT,Pretendard,sans-serif; }
+  h1 { font-size:clamp(36px,6vw,72px); font-weight:800; letter-spacing:-.03em; line-height:1.18; text-wrap:balance; }
   .circled { position:relative; display:inline-block; white-space:nowrap; }
   .circled svg { position:absolute; left:-9%; top:-14%; width:118%; height:128%; overflow:visible; pointer-events:none; }
   .circled path { fill:none; stroke:var(--red); stroke-width:3; stroke-linecap:round; }
@@ -50,7 +52,7 @@
   .sheet { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:8px 32px; box-shadow:0 10px 28px rgba(20,33,61,.06); }
   .q { display:grid; grid-template-columns:96px 1fr; gap:20px; padding:22px 0; border-bottom:1px dashed var(--line); }
   .q:last-child { border-bottom:0; }
-  .q .num { color:var(--red); font-size:15px; padding-top:3px; }
+  .q .step { color:var(--red); font-size:15px; font-weight:700; padding-top:3px; }
   .q h3 { font-size:20px; letter-spacing:-.02em; margin-bottom:2px; }
   .q p { color:var(--muted); }
 
@@ -77,6 +79,9 @@
   @media (max-width:760px) {
     .sheet { padding:4px 20px; }
     .q { grid-template-columns:1fr; gap:4px; }
+    table { min-width:0; font-size:14px; }
+    th, td { padding:12px 8px; }
+    caption { padding:12px 8px 0; }
     .apply { grid-template-columns:1fr; padding:28px 20px; gap:28px; }
     .circled { white-space:normal; }
     .circled svg { display:none; }
@@ -104,10 +109,10 @@
     <section aria-labelledby="how-h">
       <h2 id="how-h">한 단원은 <u>이렇게</u> 돌아갑니다</h2>
       <div class="sheet">
-        <div class="q"><span class="num">1단계</span><div><h3>개념 설명</h3><p>교과서 순서대로, 공식보다 왜 그렇게 되는지부터.</p></div></div>
-        <div class="q"><span class="num">2단계</span><div><h3>학교별 기출 풀이</h3><p>다니는 학교 기출 유형을 함께 풉니다.</p></div></div>
-        <div class="q"><span class="num">3단계</span><div><h3>10분 개별 확인</h3><p>한 명씩 틀린 문제를 직접 설명하게 합니다. 설명 못 하면 다음 시간에 다시.</p></div></div>
-        <div class="q"><span class="num">4단계</span><div><h3>주간 테스트 · 학부모 리포트</h3><p>점수와 틀린 유형을 주 2회 카톡으로 보내 드립니다.</p></div></div>
+        <div class="q"><span class="step">1단계</span><div><h3>개념 설명</h3><p>교과서 순서대로, 공식보다 왜 그렇게 되는지부터.</p></div></div>
+        <div class="q"><span class="step">2단계</span><div><h3>학교별 기출 풀이</h3><p>다니는 학교 기출 유형을 함께 풉니다.</p></div></div>
+        <div class="q"><span class="step">3단계</span><div><h3>10분 개별 확인</h3><p>한 명씩 틀린 문제를 직접 설명하게 합니다. 설명 못 하면 다음 시간에 다시.</p></div></div>
+        <div class="q"><span class="step">4단계</span><div><h3>주간 테스트 · 학부모 리포트</h3><p>점수와 틀린 유형을 주 2회 카톡으로 보내 드립니다.</p></div></div>
       </div>
     </section>
 
@@ -118,9 +123,9 @@
           <caption>정원 6명 · 시험 3주 전부터 내신 집중 기간(추가 비용 없음)</caption>
           <thead><tr><th scope="col">학년</th><th scope="col">요일</th><th scope="col">시간</th><th scope="col">수강료(월)</th></tr></thead>
           <tbody>
-            <tr><td>중1</td><td>월 · 수</td><td class="num">17:00–19:00</td><td class="num">280,000원</td></tr>
-            <tr><td>중2</td><td>화 · 목</td><td class="num">17:00–19:30</td><td class="num">300,000원</td></tr>
-            <tr><td>중3</td><td>월 · 수 · 금</td><td class="num">19:30–22:00</td><td class="num">380,000원</td></tr>
+            <tr><td>중1</td><td>월 · 수</td><td class="num">17:00–19:00</td><td><span class="num">280,000</span>원</td></tr>
+            <tr><td>중2</td><td>화 · 목</td><td class="num">17:00–19:30</td><td><span class="num">300,000</span>원</td></tr>
+            <tr><td>중3</td><td>월 · 수 · 금</td><td class="num">19:30–22:00</td><td><span class="num">380,000</span>원</td></tr>
           </tbody>
         </table>
       </div>
