@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랜딩페이지 제작 포트폴리오</title>
+<meta name="description" content="소상공인 랜딩페이지 데모 3종. 상담폼 → 구글시트 자동 저장 포함.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:Pretendard,system-ui,sans-serif; background:#fafafa; color:#16181d; line-height:1.65; }
+  .wrap { max-width:960px; margin:0 auto; padding:72px 24px; }
+  h1 { font-size:clamp(30px,5vw,44px); font-weight:800; letter-spacing:-.03em; margin-bottom:12px; }
+  .lead { color:#5a6170; font-size:18px; margin-bottom:48px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  a.card { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid #e3e5ea; border-radius:16px; overflow:hidden; transition:transform .15s; }
+  a.card:hover { transform:translateY(-3px); }
+  a.card:focus-visible { outline:3px solid #13254a; outline-offset:3px; }
+  .swatch { height:140px; }
+  .card div:last-child { padding:20px; }
+  .card h2 { font-size:18px; margin-bottom:4px; }
+  .card p { color:#5a6170; font-size:14px; }
+  ul { margin-top:48px; padding-left:18px; color:#5a6170; }
+  footer { margin-top:56px; font-size:13px; color:#5a6170; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { a.card { transition:none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>랜딩페이지 데모 3종</h1>
+  <p class="lead">업종별로 다르게 설계한 1페이지 사이트입니다. 모바일에서도 열어 보세요.</p>
+  <div class="grid">
+    <a class="card" href="cafe/"><div class="swatch" style="background:linear-gradient(135deg,#f6efe6,#b4562a)"></div><div><h2>카페 · 로스터리</h2><p>원두 정기배송 상담 유도</p></div></a>
+    <a class="card" href="academy/"><div class="swatch" style="background:linear-gradient(135deg,#13254a,#ffd84d)"></div><div><h2>학원</h2><p>무료 레벨테스트 신청 유도</p></div></a>
+    <a class="card" href="studio/"><div class="swatch" style="background:linear-gradient(135deg,#f4f3f0,#111)"></div><div><h2>사진 스튜디오</h2><p>촬영 예약 문의 유도</p></div></a>
+  </div>
+  <ul>
+    <li>상담폼 → 구글시트 자동 저장 + 담당자 이메일 알림</li>
+    <li>반응형(모바일·PC), 키보드 접근성, 개인정보 수집 동의 포함</li>
+    <li>무료 호스팅 배포 → 월 유지비 0원</li>
+  </ul>
+  <footer>모든 업체는 포트폴리오용 가상 업체입니다.</footer>
+</main>
+</body>
+</html>
