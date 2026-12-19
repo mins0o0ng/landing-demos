@@ -23,9 +23,9 @@
 - **Signature:** a live mock of "문의 → 시트 행 추가" (form row appearing in a sheet grid).
 
 ### Café — 온새미 로스터리 "로스팅 일지"
-- **Direction:** dark roast. Espresso ground, kraft-paper bag labels, roast-date stamp. Not cream.
+- **Direction:** light body, espresso only in strip/footer/sticky bar. Kraft-paper bag labels, roast-date stamp. Hero keeps photo with dark overlay.
 - **Type:** 마루 부리 (`MaruBuriBold`, hangeul.pstatic.net) for headings, set `font-weight:400` + `font-synthesis:none` (weight is the family); Pretendard body.
-- **Color:** ground `#17110d`, surface `#231a14`, label paper `#efe6d8` (only on bag-label cards), text `#f3ece3`, muted `#b9aa98`, accent roast-orange `#e57a3c` (CTA text on it: `#17110d`).
+- **Color:** ground `#fffcf7`, band `#f3ebde` (alternating full-width sections), ink `#1d1510`, muted `#5c5046`, line `#e2d6c3`, accent `#a33c0b` (light only; CTA bg with `#fff` text), espresso `#1d1510` (strip/footer/sticky) with on-dark `#f3ece3`, on-dark-muted `#c9b9a6`, on-dark-accent `#e57a3c` (never `#a33c0b` on dark), label paper `#efe6d8` (bag cards only), field `#7a6a5a`.
 - **Signature:** bean cards styled as coffee-bag labels with roast date + flavor notes.
 
 ### Academy — 로직수학 "채점된 노트"
@@ -48,6 +48,7 @@
 |------|----------|-----------|
 | 2026-12-09 | Four distinct worlds, shared a11y/form floor | PRODUCT principle 1: demos must not read as one recolored template |
 | 2026-12-09 | Café goes dark, not cream | Previous cream build flagged as AI-default; roastery reads stronger dark |
+| 2026-12-20 | Café goes light (body #fffcf7), espresso only in strip/footer/sticky | User disliked full dark ground; verified benchmarks (빈브라더스·프릳츠·테라로사·커피리브레) all light |
 | 2026-12-09 | Hub accent = sheet green | Ties visual identity to the differentiating capability (form → Google Sheets) |
 | 2026-12-09 | Fonts replaced after user review | Latin mono on Korean text fell back; Hahmlet/Gowun Batang read odd. User picked from specimen: hub Wanted Sans, café 마루 부리, academy SUIT, studio Noto Serif KR |
 | 2026-12-09 | Studio uses Unsplash photos (credited in footer) | Grey placeholders read as unfinished |
