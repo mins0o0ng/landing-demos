@@ -22,25 +22,49 @@
 
   header { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:22px 0 18px; border-bottom:2px solid var(--ink); }
   header strong { font-size:16px; }
-  header .mono { font-size:13px; color:var(--muted); }
+  header .mono { font-size:14px; color:var(--muted); }
 
-  .hero { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding:72px 0 80px; }
-  h1, h2, h3 { font-family:"Wanted Sans Variable",Pretendard,sans-serif; }
-  h1 { font-size:clamp(36px,5vw,58px); font-weight:800; letter-spacing:-.03em; line-height:1.15; text-wrap:balance; }
+  .hero { display:grid; grid-template-columns:1fr 1.05fr; gap:48px; align-items:center; padding:64px 0 72px; }
   .hero > * { min-width:0; }
-  .hero p { color:var(--muted); font-size:18px; margin:22px 0 32px; max-width:28em; }
-  .btn { display:inline-flex; align-items:center; min-height:52px; background:var(--green); color:#fff; padding:0 28px; font-weight:700; font-size:16px; text-decoration:none; border-radius:4px; transition:background-color .15s ease-out; }
+  h1, h2, h3 { font-family:"Wanted Sans Variable",Pretendard,sans-serif; }
+  h1 { font-size:clamp(34px,5vw,58px); font-weight:800; letter-spacing:-.03em; line-height:1.15; text-wrap:balance; }
+  .hero p { color:var(--muted); font-size:18px; margin:22px 0 28px; max-width:28em; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; background:var(--green); color:#fff; padding:0 28px; font-weight:700; font-size:16px; text-decoration:none; border-radius:4px; transition:background-color .15s ease-out; }
   .btn:hover { background:#0d5c28; }
-  .facts { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:22px; font-size:14px; color:var(--muted); }
+  .btn.line { background:var(--white); color:var(--green); border:2px solid var(--green); min-height:48px; width:100%; }
+  .btn.line:hover { background:var(--green-soft); }
+  .facts { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; padding:0; list-style:none; }
+  .facts li { font-size:15px; color:var(--ink); background:var(--white); border:1px solid var(--rule); border-radius:999px; padding:4px 14px; }
 
-  .sheet { background:var(--white); border:1px solid var(--rule); box-shadow:0 12px 32px rgba(15,17,21,.08); font-size:13px; }
+  .phone { display:block; width:var(--pw,200px); aspect-ratio:390/844; border:8px solid #0f1115; border-radius:36px; background:#0f1115; overflow:hidden; box-shadow:0 18px 40px rgba(15,17,21,.22); }
+  .phone img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; border-radius:28px; }
+  .phones { display:flex; justify-content:center; align-items:flex-start; --pw:min(200px,28vw); padding-bottom:28px; }
+  .phones a + a { margin-left:calc(var(--pw) * -.08); }
+  .phones a:nth-child(2) { position:relative; z-index:1; margin-top:28px; margin-bottom:-28px; }
+  .phones a:hover { transform:translateY(-4px); }
+  .phones a { transition:transform .2s ease-out; }
+  .phones a:nth-child(2):hover { transform:translateY(-4px); }
+
+  section { padding:72px 0; border-top:1px solid var(--rule); }
+  h2 { font-size:clamp(24px,3vw,30px); font-weight:800; letter-spacing:-.02em; margin-bottom:8px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+
+  .demos { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .demo { display:flex; flex-direction:column; gap:14px; }
+  .demo .shot { --pw:100%; width:100%; aspect-ratio:390/470; border-radius:28px; }
+  .demo .shot img { object-position:top; }
+  .demo .kind { font-size:14px; color:var(--muted); }
+  .demo h3 { font-size:22px; letter-spacing:-.02em; }
+  .demo p { color:var(--muted); flex:1; }
+
+  .sheet { background:var(--white); border:1px solid var(--rule); box-shadow:0 12px 32px rgba(15,17,21,.08); font-size:14px; max-width:680px; }
   .sheet-bar { padding:10px 12px; border-bottom:1px solid var(--rule); color:var(--muted); }
   .sheet table { width:100%; border-collapse:collapse; }
-  .sheet th, .sheet td { border:1px solid #e6e8ec; padding:9px 10px; text-align:left; font-weight:400; white-space:nowrap; }
-  .sheet th { background:#f1f3f4; color:var(--muted); font-size:12px; }
-  .sheet td:first-child, .sheet th:first-child { width:32px; color:var(--muted); text-align:center; }
+  .sheet th, .sheet td { border:1px solid #e6e8ec; padding:10px; text-align:left; font-weight:400; white-space:nowrap; }
+  .sheet th { background:#f1f3f4; color:var(--muted); font-size:14px; }
+  .sheet td:first-child, .sheet th:first-child { width:32px; color:var(--muted); text-align:center; padding:10px 6px; }
   .sheet tr.new td { background:var(--green-soft); }
-  .sheet-note { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:var(--green); }
+  .sheet-note { display:flex; align-items:center; gap:8px; margin-top:14px; font-size:15px; color:var(--green); font-weight:600; }
   .sheet-note svg { flex:none; }
   @media (prefers-reduced-motion:no-preference) {
     .sheet tr.new td { animation:rowIn .9s cubic-bezier(.16,1,.3,1) .5s both; }
@@ -49,49 +73,64 @@
     @keyframes fade { from { opacity:0; } }
   }
 
-  section { border-top:1px solid var(--rule); padding:64px 0; }
-  h2 { font-size:clamp(24px,3vw,30px); font-weight:800; letter-spacing:-.02em; margin-bottom:8px; }
-  .sub { color:var(--muted); margin-bottom:32px; }
-
-  .demo { display:grid; grid-template-columns:1fr 1.1fr 280px; gap:32px; align-items:center; padding:24px 0; border-top:1px solid var(--rule); text-decoration:none; }
-  .demo:last-child { border-bottom:1px solid var(--rule); }
-  .demo h3 { font-size:22px; letter-spacing:-.02em; }
-  .demo .kind { font-size:14px; color:var(--muted); }
-  .demo p { color:var(--muted); }
-  .demo .open { color:var(--green); font-weight:600; margin-top:6px; display:inline-block; }
-  .demo:hover h3 { text-decoration:underline; text-decoration-thickness:2px; }
-  .preview { width:280px; height:175px; overflow:hidden; border:1px solid var(--rule); background:var(--white); position:relative; }
-  .preview img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
-
   .spec { width:100%; border-collapse:collapse; border-top:2px solid var(--ink); }
   .spec th, .spec td { text-align:left; vertical-align:top; padding:18px 16px 18px 0; border-bottom:1px solid var(--rule); }
-  .spec th { width:200px; font-weight:600; }
+  .spec th { width:240px; font-weight:600; }
   .spec td { color:var(--muted); }
 
-  .price { display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--ink); }
-  .price > div { padding:24px 24px 28px 0; border-right:1px solid var(--rule); }
-  .price > div + div { padding-left:24px; }
-  .price > div:last-child { border-right:0; }
-  .price .name { font-size:13px; color:var(--muted); }
-  .price .won { display:block; font-size:32px; font-weight:500; margin:6px 0 12px; }
-  .price .won small { font-family:Pretendard,sans-serif; font-size:15px; color:var(--muted); margin-left:2px; }
-  .price ul { padding-left:18px; color:var(--muted); font-size:15px; }
-  .price .pick { color:var(--green); }
+  .receipt { list-style:none; padding:0; max-width:760px; background:var(--white); border:1px solid var(--rule); border-top:2px solid var(--ink); box-shadow:0 12px 32px rgba(15,17,21,.06); }
+  .receipt > li { display:grid; grid-template-columns:44px 1fr auto; gap:0 16px; padding:22px 24px; border-bottom:1px dashed var(--rule); }
+  .receipt > li:last-child { border-bottom:0; }
+  .receipt .no { color:var(--muted); font-size:14px; padding-top:4px; }
+  .receipt .name { font-size:16px; font-weight:500; letter-spacing:0; }
+  .receipt .won { font-size:26px; font-weight:500; text-align:right; white-space:nowrap; }
+  .receipt .won small { font-family:Pretendard,sans-serif; font-size:15px; color:var(--muted); margin-left:2px; }
+  .receipt ul { grid-column:2 / -1; padding-left:18px; margin-top:8px; color:var(--muted); font-size:15px; }
+  .receipt .pick { color:var(--green); font-weight:600; }
+  .receipt-foot { max-width:760px; padding:14px 24px 0; color:var(--muted); font-size:15px; }
+
+  .steps { list-style:none; padding:0; display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--ink); }
+  .steps li { padding:22px 20px 0 0; }
+  .steps li + li { padding-left:20px; border-left:1px solid var(--rule); }
+  .steps .n { font-size:14px; color:var(--green); font-weight:500; }
+  .steps h3 { font-size:19px; margin:4px 0 6px; letter-spacing:-.01em; }
+  .steps p { color:var(--muted); font-size:15px; }
+  .days { margin-top:24px; color:var(--muted); font-size:15px; }
 
   .order { display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
   .order p { color:var(--muted); }
 
-  footer { border-top:2px solid var(--ink); padding:24px 0 48px; font-size:13px; color:var(--muted); }
+  footer { border-top:2px solid var(--ink); padding:24px 0 48px; font-size:14px; color:var(--muted); }
 
   @media (max-width:860px) {
-    .hero { grid-template-columns:1fr; gap:40px; padding:48px 0 56px; }
-    .sheet { overflow-x:auto; }
-    .demo { grid-template-columns:1fr; gap:12px; }
-    .preview { order:-1; width:100%; height:auto; aspect-ratio:16/10; }
+    .hero { grid-template-columns:1fr; gap:36px; padding:40px 0 48px; }
+    .phones { --pw:min(150px,28vw); }
+    section { padding:56px 0; }
+    .demos { grid-template-columns:1fr; gap:28px; }
+    .demo { display:grid; grid-template-columns:130px 1fr; gap:4px 18px; align-items:start; }
+    .demo .shot { --pw:100%; grid-row:1 / span 4; aspect-ratio:390/560; border-width:6px; border-radius:24px; }
+    .demo .shot img { border-radius:18px; }
+    .demo .btn { align-self:end; }
     .spec th { width:auto; display:block; padding-bottom:0; border:0; }
     .spec td { display:block; padding-top:4px; }
-    .price { grid-template-columns:1fr; }
-    .price > div, .price > div + div { padding:22px 0; border-right:0; border-bottom:1px solid var(--rule); }
+    .steps { grid-template-columns:1fr 1fr; }
+    .steps li { padding:20px 16px 20px 0; border-bottom:1px solid var(--rule); }
+    .steps li + li { border-left:0; padding-left:0; }
+    .steps li:nth-child(even) { padding-left:16px; border-left:1px solid var(--rule); }
+  }
+  @media (max-width:520px) {
+    .wrap { padding:0 20px; }
+    .phone { border-width:5px; border-radius:20px; }
+    .phone img { border-radius:15px; }
+    .phones a:nth-child(2) { margin-top:18px; margin-bottom:-18px; }
+    .sheet .c { display:none; }
+    .sheet th, .sheet td { padding:10px 7px; }
+    .receipt > li { grid-template-columns:28px 1fr; padding:20px 16px; gap:0 8px; }
+    .receipt .won { grid-column:2; text-align:left; font-size:24px; margin-top:2px; }
+    .receipt ul { grid-column:2; }
+    .receipt-foot { padding:14px 16px 0; }
+    .order .btn { width:100%; }
+    .btn { min-height:52px; }
   }
 </style>
 </head>
@@ -104,16 +143,54 @@
         <h1>문의가 구글시트에<br>한 줄씩 쌓이는<br>랜딩페이지</h1>
         <p>손님이 상담 신청을 누르면 사장님 구글시트에 저장되고, 메일로 바로 알림이 갑니다. 카톡·DM으로 받다 놓치던 문의를 한곳에서 봅니다.</p>
         <a class="btn" href="#price">가격 보기</a>
-        <div class="facts"><span>3일 납품</span><span>월 유지비 0원</span><span>폰에서 먼저 보기 좋게</span></div>
+        <ul class="facts"><li>3일 납품</li><li>월 유지비 0원</li><li>폰에서 먼저 보기 좋게</li></ul>
       </div>
+      <div class="phones">
+        <a class="phone" href="cafe/" aria-label="카페 데모 열기: 온새미 로스터리"><img src="previews/cafe-phone.webp" width="780" height="1688" alt="온새미 로스터리 페이지를 폰으로 본 화면"></a>
+        <a class="phone" href="academy/" aria-label="학원 데모 열기: 로직수학"><img src="previews/academy-phone.webp" width="780" height="1688" alt="로직수학 페이지를 폰으로 본 화면"></a>
+        <a class="phone" href="studio/" aria-label="스튜디오 데모 열기: 빛담 스튜디오"><img src="previews/studio-phone.webp" width="780" height="1688" alt="빛담 스튜디오 페이지를 폰으로 본 화면"></a>
+      </div>
+    </div>
+
+    <section aria-labelledby="demos-h">
+      <h2 id="demos-h">업종별 데모</h2>
+      <p class="sub">세 곳 모두 가상 업체입니다. 눌러서 폰으로 직접 열어 보세요.</p>
+      <div class="demos">
+        <div class="demo">
+          <a class="phone shot" href="cafe/" tabindex="-1" aria-hidden="true"><img src="previews/cafe-phone.webp" width="780" height="1688" alt="" loading="lazy"></a>
+          <span class="kind">카페 · 로스터리</span>
+          <h3>온새미 로스터리</h3>
+          <p>원두 정기배송·사무실 납품 상담을 받는 페이지. 어두운 로스팅 톤, 원두 봉투 라벨 카드.</p>
+          <a class="btn line" href="cafe/">데모 열기</a>
+        </div>
+        <div class="demo">
+          <a class="phone shot" href="academy/" tabindex="-1" aria-hidden="true"><img src="previews/academy-phone.webp" width="780" height="1688" alt="" loading="lazy"></a>
+          <span class="kind">중등 수학학원</span>
+          <h3>로직수학</h3>
+          <p>무료 레벨테스트 신청을 받는 페이지. 모눈 노트와 빨간 펜, 학부모가 보는 시간표.</p>
+          <a class="btn line" href="academy/">데모 열기</a>
+        </div>
+        <div class="demo">
+          <a class="phone shot" href="studio/" tabindex="-1" aria-hidden="true"><img src="previews/studio-phone.webp" width="780" height="1688" alt="" loading="lazy"></a>
+          <span class="kind">사진 스튜디오</span>
+          <h3>빛담 스튜디오</h3>
+          <p>촬영 예약 문의를 받는 페이지. 창가 빛이 드는 갤러리 톤, 촬영 상품 비교.</p>
+          <a class="btn line" href="studio/">데모 열기</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="inq-h">
+      <h2 id="inq-h">문의는 이렇게 들어옵니다</h2>
+      <p class="sub">손님이 폼을 보내면 사장님 구글시트에 한 줄이 추가됩니다. 아래는 카페 예시입니다.</p>
       <figure>
         <div class="sheet" role="img" aria-label="구글시트 예시: 카페에 들어온 상담 문의 세 건이 행으로 저장되어 있고, 마지막 행이 방금 추가됨">
           <div class="sheet-bar">온새미 로스터리 상담문의 — 시트1</div>
           <table aria-hidden="true">
-            <tr><th></th><th>접수시각</th><th>이름</th><th>연락처</th><th>문의내용</th></tr>
-            <tr><td class="mono">2</td><td class="mono">12/08 14:02</td><td>김○○</td><td class="mono">010-****-1234</td><td>원두 정기배송 2주</td></tr>
-            <tr><td class="mono">3</td><td class="mono">12/09 09:41</td><td>이○○</td><td class="mono">010-****-5678</td><td>사무실 원두 납품</td></tr>
-            <tr class="new"><td class="mono">4</td><td class="mono">12/09 11:15</td><td>박○○</td><td class="mono">010-****-9012</td><td>시음 세트 문의</td></tr>
+            <tr><th></th><th>접수시각</th><th>이름</th><th>연락처</th><th class="c">문의내용</th></tr>
+            <tr><td class="mono">2</td><td class="mono">12/08 14:02</td><td>김○○</td><td class="mono">010-****-1234</td><td class="c">원두 정기배송 2주</td></tr>
+            <tr><td class="mono">3</td><td class="mono">12/09 09:41</td><td>이○○</td><td class="mono">010-****-5678</td><td class="c">사무실 원두 납품</td></tr>
+            <tr class="new"><td class="mono">4</td><td class="mono">12/09 11:15</td><td>박○○</td><td class="mono">010-****-9012</td><td class="c">시음 세트 문의</td></tr>
           </table>
         </div>
         <figcaption class="sheet-note">
@@ -121,26 +198,6 @@
           새 문의 1건 · 사장님 메일로 알림 발송
         </figcaption>
       </figure>
-    </div>
-
-    <section aria-labelledby="demos-h">
-      <h2 id="demos-h">업종별 데모</h2>
-      <p class="sub">세 곳 모두 가상 업체입니다. 눌러서 폰으로 직접 열어 보세요.</p>
-      <a class="demo" href="cafe/">
-        <div><span class="kind">카페 · 로스터리</span><h3>온새미 로스터리</h3></div>
-        <div><p>원두 정기배송·사무실 납품 상담을 받는 페이지. 어두운 로스팅 톤, 원두 봉투 라벨 카드.</p><span class="open">데모 열기 →</span></div>
-        <div class="preview"><img src="previews/cafe.webp" width="560" height="350" alt="" loading="lazy"></div>
-      </a>
-      <a class="demo" href="academy/">
-        <div><span class="kind">중등 수학학원</span><h3>로직수학</h3></div>
-        <div><p>무료 레벨테스트 신청을 받는 페이지. 모눈 노트와 빨간 펜, 학부모가 보는 시간표.</p><span class="open">데모 열기 →</span></div>
-        <div class="preview"><img src="previews/academy.webp" width="560" height="350" alt="" loading="lazy"></div>
-      </a>
-      <a class="demo" href="studio/">
-        <div><span class="kind">사진 스튜디오</span><h3>빛담 스튜디오</h3></div>
-        <div><p>촬영 예약 문의를 받는 페이지. 창가 빛이 드는 갤러리 톤, 촬영 상품 비교.</p><span class="open">데모 열기 →</span></div>
-        <div class="preview"><img src="previews/studio.webp" width="560" height="350" alt="" loading="lazy"></div>
-      </a>
     </section>
 
     <section aria-labelledby="spec-h">
@@ -157,24 +214,40 @@
 
     <section id="price" aria-labelledby="price-h">
       <h2 id="price-h">가격</h2>
-      <p class="sub">VAT 별도. 수정 횟수를 넘기면 1회 2만 원입니다.</p>
-      <div class="price">
-        <div>
+      <p class="sub">필요한 만큼만 고르세요.</p>
+      <ol class="receipt">
+        <li>
+          <span class="no mono">01</span>
           <span class="name mono">STANDARD</span>
           <span class="won mono">150,000<small>원</small></span>
           <ul><li>1페이지 · 폰·PC 모두 보기 좋게</li><li>3일 납품</li><li>수정 2회</li></ul>
-        </div>
-        <div>
+        </li>
+        <li>
+          <span class="no mono">02</span>
           <span class="name mono">DELUXE</span>
           <span class="won mono">350,000<small>원</small></span>
           <ul><li>맞춤 디자인 1페이지</li><li class="pick">상담폼 → 구글시트 저장</li><li class="pick">새 문의 메일 알림</li><li>4일 납품 · 수정 3회</li></ul>
-        </div>
-        <div>
+        </li>
+        <li>
+          <span class="no mono">03</span>
           <span class="name mono">PREMIUM</span>
           <span class="won mono">700,000<small>원</small></span>
           <ul><li>DELUXE 전부</li><li>하루 방문자 수 확인</li><li>나만의 주소(.com 등) 연결 (주소 구입비 별도)</li><li>6일 납품 · 수정 4회</li></ul>
-        </div>
-      </div>
+        </li>
+      </ol>
+      <p class="receipt-foot">VAT 별도 · 수정 횟수를 넘기면 1회 2만 원</p>
+    </section>
+
+    <section aria-labelledby="flow-h">
+      <h2 id="flow-h">진행 순서</h2>
+      <p class="sub">사장님이 하실 일은 질문지 작성과 확인뿐입니다.</p>
+      <ol class="steps">
+        <li><span class="n mono">STEP 1</span><h3>질문지</h3><p>업종, 영업시간, 받고 싶은 문의 항목을 적어 주세요.</p></li>
+        <li><span class="n mono">STEP 2</span><h3>1차 시안</h3><p>폰 화면 기준으로 만든 시안을 링크로 보내 드립니다.</p></li>
+        <li><span class="n mono">STEP 3</span><h3>수정</h3><p>패키지에 포함된 횟수만큼 고쳐 드립니다.</p></li>
+        <li><span class="n mono">STEP 4</span><h3>배포·시트 연결</h3><p>사이트를 올리고 문의가 시트에 들어오는지 함께 확인합니다.</p></li>
+      </ol>
+      <p class="days">납품까지 STANDARD <span class="mono">3</span>일 · DELUXE <span class="mono">4</span>일 · PREMIUM <span class="mono">6</span>일</p>
     </section>
 
     <section aria-labelledby="order-h">

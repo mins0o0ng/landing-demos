@@ -42,7 +42,7 @@ Demo business names already in use: 온새미 로스터리 (café), 로직수학
 
 ## Evidence on Hand
 
-No real photos, testimonials, client logos, or reviews. Do not fabricate any of them, including "고객 후기" on demos beyond clearly illustrative placeholders. Imagery must be CSS/SVG-made or clearly generic.
+No real photos, testimonials, client logos, or reviews. Do not fabricate any of them, including "고객 후기" on demos beyond clearly illustrative placeholders. Imagery: user-generated images first; when none exists, use free-license stock (Unsplash free license, Pexels), credited in the footer. No Unsplash+ or photos showing brands/logos. Do not label photos as AI-generated (user request 2026-12-20).
 
 ## Product Principles
 
