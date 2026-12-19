@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>크몽 메인 이미지 (652×488)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* 크몽 규격: 4:3, 652×488, 주요 요소는 가장자리에서 50px 안쪽, 흰 배경 금지. ?p=a|b 로 상품 선택 */
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 652px; height: 488px; overflow: hidden; background: #0f1115; color: #f7f8fa;
+         font-family: Pretendard, sans-serif; word-break: keep-all; }
+  .card { position: relative; width: 652px; height: 488px; padding: 52px 56px; display: none; }
+  .card.on { display: block; }
+  h1 { font-family: "Wanted Sans Variable", Pretendard, sans-serif; font-weight: 800;
+       font-size: 50px; line-height: 1.18; letter-spacing: -0.02em; }
+  h1 em { font-style: normal; color: #5fd38a; }
+  .sub { margin-top: 16px; font-size: 21px; font-weight: 600; color: #c9ced8; }
+  .sheet { position: absolute; left: 56px; right: 56px; bottom: 52px; border: 1px solid #3a404c;
+           border-radius: 6px; overflow: hidden; font-size: 16px; background: #171a21; }
+  .row { display: grid; grid-template-columns: 74px 0.7fr 1.45fr 1.4fr; border-top: 1px solid #2a2f39; }
+  .row > span { padding: 9px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row > span + span { border-left: 1px solid #2a2f39; }
+  .head { border-top: 0; background: #1f232c; color: #9aa1ad; font-weight: 600; }
+  .new { background: #137333; color: #fff; font-weight: 600; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .tags { position: absolute; right: 56px; top: 56px; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .tag { border: 1.5px solid #5fd38a; color: #5fd38a; border-radius: 999px; padding: 5px 14px; font-size: 17px; font-weight: 700; }
+  .b .row { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+  .run { position: absolute; right: 56px; top: 52px; background: #137333; color: #fff; border-radius: 8px;
+         padding: 12px 20px; font-size: 20px; font-weight: 800; font-family: "Wanted Sans Variable", Pretendard, sans-serif; }
+  .run::before { content: ""; display: inline-block; border: 8px solid transparent; border-left: 12px solid #fff;
+                 border-right: 0; margin-right: 10px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+  <!-- 상품 A: 랜딩페이지 -->
+  <section class="card a" id="a">
+    <h1>문의가 <em>구글시트</em>로<br>쌓이는 랜딩페이지</h1>
+    <p class="sub">반응형 1페이지 · 3일 제작 · 월 유지비 0원</p>
+    <div class="sheet" aria-hidden="true">
+      <div class="row head"><span>접수</span><span>이름</span><span>연락처</span><span>문의내용</span></div>
+      <div class="row"><span class="mono">09:12</span><span>김**</span><span class="mono">010-****-2481</span><span>원두 납품 문의</span></div>
+      <div class="row"><span class="mono">11:40</span><span>이**</span><span class="mono">010-****-7703</span><span>중2 수학 상담</span></div>
+      <div class="row new"><span class="mono">14:05</span><span>박**</span><span class="mono">010-****-5126</span><span>프로필 촬영 예약</span></div>
+    </div>
+  </section>
+
+  <!-- 상품 B: 구글시트·Apps Script 자동화 -->
+  <section class="card b" id="b">
+    <h1>매일 하던 복붙,<br><em>버튼 하나</em>로 끝</h1>
+    <p class="sub">구글시트 · Apps Script 업무 자동화</p>
+    <div class="run" aria-hidden="true">취합 실행</div>
+    <div class="sheet" aria-hidden="true">
+      <div class="row head"><span>지점</span><span>매출</span><span>재고</span><span>상태</span></div>
+      <div class="row"><span>강남점</span><span class="mono">1,240,000</span><span class="mono">38</span><span>취합됨</span></div>
+      <div class="row"><span>홍대점</span><span class="mono">980,500</span><span class="mono">12</span><span>취합됨</span></div>
+      <div class="row new"><span>전체 합계</span><span class="mono">2,220,500</span><span class="mono">50</span><span>메일 발송</span></div>
+    </div>
+  </section>
+  <script>
+    const p = new URLSearchParams(location.search).get("p") || "a";
+    document.getElementById(p).classList.add("on");
+  </script>
+</body>
+</html>
