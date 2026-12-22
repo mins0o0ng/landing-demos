@@ -22,11 +22,12 @@
 - **Color:** paper `#f7f8fa`, ink `#0f1115`, rule `#d5d9e0`, muted `#4a5160`, accent sheet-green `#137333` (= 구글시트 연동 capability; used only on the form/sheet motif and primary CTA).
 - **Signature:** a live mock of "문의 → 시트 행 추가" (form row appearing in a sheet grid).
 
-### Café — 온새미 로스터리 "로스팅 일지"
-- **Direction:** light body, espresso only in strip/footer/sticky bar. Kraft-paper bag labels, roast-date stamp. Hero keeps photo with dark overlay.
-- **Type:** 마루 부리 (`MaruBuriBold`, hangeul.pstatic.net) for headings, set `font-weight:400` + `font-synthesis:none` (weight is the family); Pretendard body.
-- **Color:** ground `#fffcf7`, band `#f3ebde` (alternating full-width sections), ink `#1d1510`, muted `#5c5046`, line `#e2d6c3`, accent `#a33c0b` (light only; CTA bg with `#fff` text), espresso `#1d1510` (strip/footer/sticky) with on-dark `#f3ece3`, on-dark-muted `#c9b9a6`, on-dark-accent `#e57a3c` (never `#a33c0b` on dark), label paper `#efe6d8` (bag cards only), field `#7a6a5a`.
-- **Signature:** bean cards styled as coffee-bag labels with roast date + flavor notes.
+### Café — 온새미 로스터리 "봉투 진열대"
+- **Direction:** bright product shelf after Verve (measurements and deviations in `REFERENCE.md`). Large coffee bags lead; subscription section shows two full-width photos.
+- **Type:** 나눔스퀘어 네오 (`NanumSquareNeoExtraBold`, `font-weight:400` + `font-synthesis:none`) for headings; Pretendard body. On the bag artwork only: 마루 부리 Bold for names and logo, Pretendard 600 for small print.
+- **Color:** ground `#ffffff`, band `#f1f3ee`, card `#eceeea`, ink `#17202a`, muted `#4f5963`, line `#d9ded8`, accent `#b93d27` (hover `#a0321f`), strip `#2c4a5e`. Bags `#ecbb4c` / `#c9472f` / `#2c4a5e`.
+- **Layout:** max content 1232px (exception to the shared 1120px).
+- **Signature:** three full-color bags with bean name and roast date (3D renders made for this page).
 
 ### Academy — 로직수학 "채점된 노트"
 - **Direction:** graph-paper notebook + red-pen grading. Bright, orderly, parents trust it.
@@ -49,6 +50,7 @@
 | 2026-12-09 | Four distinct worlds, shared a11y/form floor | PRODUCT principle 1: demos must not read as one recolored template |
 | 2026-12-09 | Café goes dark, not cream | Previous cream build flagged as AI-default; roastery reads stronger dark |
 | 2026-12-20 | Café goes light (body #fffcf7), espresso only in strip/footer/sticky | User disliked full dark ground; verified benchmarks (빈브라더스·프릳츠·테라로사·커피리브레) all light |
+| 2026-12-22 | Café rebuilt from Verve reference: full-color bags, 나눔스퀘어 네오 headings, 마루 부리 on bags | User picked draft 2 of 3, then rejected the sans lettering on the bags |
 | 2026-12-09 | Hub accent = sheet green | Ties visual identity to the differentiating capability (form → Google Sheets) |
 | 2026-12-09 | Fonts replaced after user review | Latin mono on Korean text fell back; Hahmlet/Gowun Batang read odd. User picked from specimen: hub Wanted Sans, café 마루 부리, academy SUIT, studio Noto Serif KR |
 | 2026-12-09 | Studio uses Unsplash photos (credited in footer) | Grey placeholders read as unfinished |
